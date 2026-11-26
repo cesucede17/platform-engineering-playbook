@@ -1,5 +1,5 @@
 <!-- pipeline:inicio -->
-## Pipeline personal (generado por guia_general)
+## Pipeline personal (generado por general-pipeline)
 
 Responde siempre en {{idioma}}, salvo que se pida lo contrario.
 

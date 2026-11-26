@@ -2,12 +2,12 @@
 
 Se ejecuta desde la carpeta del proyecto (solo librería estándar, Python >= 3.9):
 
-    python <guia>/herramientas/kit.py seleccionar --tipo <ml|plataforma> --opciones api,gitlab
-    python <guia>/herramientas/kit.py instalar
-    python <guia>/herramientas/kit.py comprobar
-    python <guia>/herramientas/kit.py tabla --escribir CLAUDE.md
+    python <guia>/tools/kit.py seleccionar --tipo <ml|plataforma> --opciones api,gitlab
+    python <guia>/tools/kit.py instalar
+    python <guia>/tools/kit.py comprobar
+    python <guia>/tools/kit.py tabla --escribir CLAUDE.md
 
-- seleccionar: lee CATALOGO_SKILLS.json y escribe .claude/pipeline-skills.json (el manifiesto del
+- seleccionar: lee SKILLS_CATALOG.json y escribe .claude/pipeline-skills.json (el manifiesto del
   proyecto), fusiona .claude/settings.json y copia las skills locales a .claude/skills/.
 - instalar:    registra los marketplaces que falten e instala los plugins del manifiesto con
   --scope project (los marcados como desactivados se instalan y se desactivan).
@@ -18,7 +18,7 @@ Se ejecuta desde la carpeta del proyecto (solo librería estándar, Python >= 3.
   entre las marcas <!-- skills:inicio --> y <!-- skills:fin -->.
 
 comprobar y tabla solo necesitan el manifiesto, así que este fichero se copia al proyecto como
-scripts/verificar_skills.py y funciona sin la carpeta de guías.
+scripts/verify_skills.py y funciona sin la carpeta de guías.
 """
 
 from __future__ import annotations
@@ -72,7 +72,7 @@ def aplica(cuando, opciones: set[str]) -> bool:
 
 
 def seleccionar(tipo: str, opciones: set[str]) -> None:
-    catalogo = leer_json(guias_dir() / "CATALOGO_SKILLS.json")
+    catalogo = leer_json(guias_dir() / "SKILLS_CATALOG.json")
     if tipo not in catalogo["fases"]:
         sys.exit(f"ERROR: este kit es para proyectos de tipo {', '.join(catalogo['fases'])}, no '{tipo}'.")
     desconocidas = opciones - set(catalogo["opciones"])
@@ -88,7 +88,7 @@ def seleccionar(tipo: str, opciones: set[str]) -> None:
     usados = {p.split("@")[1] for p in plugins}
 
     manifiesto = {
-        "generado_por": "herramientas/kit.py de la guía — no editar a mano; regenerar con 'seleccionar'",
+        "generado_por": "tools/kit.py de la guía — no editar a mano; regenerar con 'seleccionar'",
         "catalogo_version": catalogo["version"],
         "tipo": tipo,
         "opciones": sorted(opciones),
@@ -270,7 +270,7 @@ def main() -> None:
     sub = ap.add_subparsers(dest="orden", required=True)
     s = sub.add_parser("seleccionar")
     s.add_argument("--tipo", choices=["ml", "plataforma"], required=True)
-    s.add_argument("--opciones", default="", help="separadas por comas, ver CATALOGO_SKILLS.json")
+    s.add_argument("--opciones", default="", help="separadas por comas, ver SKILLS_CATALOG.json")
     sub.add_parser("instalar")
     c = sub.add_parser("comprobar")
     c.add_argument("--claude-md", default="CLAUDE.md", type=Path)

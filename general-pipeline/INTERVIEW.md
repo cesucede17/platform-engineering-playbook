@@ -11,7 +11,7 @@ you'll be asked.
 - About 15 questions, taking around 10 minutes.
 - Every technical term is explained the first time it comes up, with an analogy and an example.
 - **Nothing is installed until you approve the final summary.**
-- Each answer fills in one key of `pipeline_profile.json`: the file that stores your answers and
+- Each answer fills in one key of `perfil_pipeline.json`: the file that stores your answers and
   from which all the configuration is generated (format at the end, in the mapping table).
 
 > **Notes for Claude**
@@ -24,9 +24,9 @@ you'll be asked.
 > - Put the recommended option **first** and add "(recommended)" to its label.
 > - Match the depth to the level from question 1.2. Until you know it, explain as if it were
 >   "low."
->   - **low:** every new term with an everyday analogy and an example.
->   - **medium:** 1-2 sentences with an example.
->   - **high:** only the unusual or ambiguous bits, in one sentence.
+>   - **poca** (low): every new term with an everyday analogy and an example.
+>   - **media** (medium): 1-2 sentences with an example.
+>   - **mucha** (high): only the unusual or ambiguous bits, in one sentence.
 > - If the person doesn't know what to answer, pick the recommended one and tell them: everything
 >   can be changed later by redoing the interview.
 > - Examples must be generic ("an industrial plant", "the projects folder", "the team's shared
@@ -58,8 +58,8 @@ If the level isn't known yet, explain it simply.
 | **guardian** | The watchdog that stops you from deleting or breaking important things. It's a *hook*: a small program Claude Code runs automatically before every action, like a gate guard checking every package before it leaves. | If Claude tries to delete a whole project folder outright, guardian stops it. |
 | **continuity** | When you open Claude Code, it tells you where you left off. | You open Claude in your project and see: "Last session: yesterday; next step: review the data cleaning." |
 | **journal & tasks** | The journal is a summary of each day's work (like a site diary); tasks are your dated to-do list. | You say "done for today" and Claude writes the summary; you say "remind me to review the report on Friday" and it's added to the list. |
-| **`/explain`** | A command that explains any technical term with an example. | `/explain cross-validation`. |
-| **`/improve-pipeline`** | A *skill* for extending all of this later, in an orderly way, without breaking anything. A skill is a recipe Claude follows step by step when it needs it. | You see a new tool you're interested in, and Claude helps you review it, compare it with what you have, and adopt it. |
+| **`/explica`** | A command that explains any technical term with an example. | `/explica cross-validation`. |
+| **`/mejorar-pipeline`** | A *skill* for extending all of this later, in an orderly way, without breaking anything. A skill is a recipe Claude follows step by step when it needs it. | You see a new tool you're interested in, and Claude helps you review it, compare it with what you have, and adopt it. |
 
 The **superpowers** plugin is also installed (a *plugin* is a package of skills added to Claude
 Code, like a browser extension). It's required: the improvement process depends on it.
@@ -75,9 +75,9 @@ Code, like a browser extension). It's required: the improvement process depends 
 
 ### 0.4 Where the configuration lives
 
-- Your answers are saved in `~/.claude/pipeline_profile.json`.
+- Your answers are saved in `~/.claude/perfil_pipeline.json`.
 - Before installing, a **backup** of `~/.claude` is made at `~/.claude/pipeline_copies/<date>/`.
-  If something doesn't sit right, you can roll back with `install.py undo`.
+  If something doesn't sit right, you can roll back with `instalar.py deshacer`.
 
 ### 0.5 Wrap-up
 
@@ -92,11 +92,11 @@ End with: **"Shall we start?"**
 | Option | Profile value |
 |---|---|
 | Machine learning and data | `"ml"` |
-| Platforms and web applications | `"platforms"` |
-| Both | `"both"` |
+| Platforms and web applications | `"plataformas"` |
+| Both | `"ambos"` |
 
-- **Recommended:** none is objectively better; if unsure, `"both"`.
-- **Key:** `focus`.
+- **Recommended:** none is objectively better; if unsure, `"ambos"`.
+- **Key:** `enfoque`.
 - **What it's for:** decides which project guide is recommended at the end
   (`ml-engineering-playbook`, `platform-engineering-playbook`, or both), and steers which examples
   Claude uses during this conversation. It doesn't change anything about the installed
@@ -106,13 +106,13 @@ End with: **"Shall we start?"**
 
 | Option | Profile value | How Claude will explain things from now on |
 |---|---|---|
-| Little | `"low"` | Every new term with an everyday analogy and an example. |
-| Some | `"medium"` | Uncommon terms, in 1-2 sentences with an example. |
-| A lot | `"high"` | Only rare or ambiguous terms, in one sentence. |
+| Little | `"poca"` | Every new term with an everyday analogy and an example. |
+| Some | `"media"` | Uncommon terms, in 1-2 sentences with an example. |
+| A lot | `"mucha"` | Only rare or ambiguous terms, in one sentence. |
 
 - **Recommended:** whichever is true. If torn between two, pick the lower one: better to
   over-explain than to leave a gap.
-- **Key:** `level`.
+- **Key:** `nivel`.
 - **Explanation for the human (at "low"):** *git* is a system that keeps versions of your files,
   like a shared document's change history; the *terminal* is the window where you type commands
   instead of clicking buttons.
@@ -126,7 +126,7 @@ End with: **"Shall we start?"**
 | Other (write which) | the written language, lowercase |
 
 - **Recommended:** Spanish.
-- **Key:** `language`.
+- **Key:** `idioma`.
 - **What it's for:** goes into the "Always reply in …" line of the block added to your
   `~/.claude/CLAUDE.md`. `CLAUDE.md` is an instructions file Claude reads at the start of every
   conversation — like the note you leave for whoever covers for you on vacation.
@@ -152,12 +152,12 @@ The *root folder* is the one containing every project's folder, one per project 
 
 - **Options:**
   - the folder Claude proposes: the one Claude Code was opened from, if it contains projects
-    (before proposing it, Claude runs `install.py detect --root` on it and looks at which git
+    (before proposing it, Claude runs `instalar.py detectar --raiz` on it and looks at which git
     projects it finds);
   - another one (the human types it);
   - if you work across more than one root, several can be given.
 - **Recommended:** the detected one, if correct.
-- **Key:** `roots` (list of absolute paths written with `/`).
+- **Key:** `raices` (list of absolute paths written with `/`).
 - **What it's for:** guardian watches what's inside more carefully (e.g. deleting an entire
   project), and continuity uses this folder for the all-projects overview.
 
@@ -172,11 +172,11 @@ Claude proposes what it detected, and the human adds or removes from the list.
     call from your project).
 - **Recommended:** all detected ones, plus `data/raw` always.
 - **Keys:**
-  - `protected_paths`: the specific folders, with their absolute path (e.g.
+  - `rutas_protegidas`: the specific folders, with their absolute path (e.g.
     `C:/Users/<your user>/projects/OBSOLETE`);
-  - `protected_segments`: path fragments that are protected **wherever they appear**, like
+  - `segmentos_protegidos`: path fragments that are protected **wherever they appear**, like
     `data/raw` (protects `project_a/data/raw`, `project_b/data/raw`...);
-  - `read_only`: the external repositories. They **also** go into `protected_paths`. In
+  - `solo_lectura`: the external repositories. They **also** go into `rutas_protegidas`. In
     addition, continuity treats them as part of the root: the journal is never written inside
     them.
 - **Explanation for the human:** original data is like the signed minutes of a meeting: you can
@@ -193,22 +193,22 @@ disabled.
 
 | Option | What it stops | Rule (for the profile) |
 |---|---|---|
-| Mass deletions | Deleting a whole folder, or everything in a project, at once. | `mass-deletion` |
-| Destructive git | git commands that lose work with no way back, like rewriting shared history or discarding all unsaved changes. | `destructive-git` |
-| Docker data loss | Commands that delete Docker *volumes* (the disks where containers keep their data, like a database). | `docker-data` |
-| Quality gates | Changing the config of the tools that review code (e.g. the style checker or the test runner), so no one relaxes them without noticing. | `quality-gates` |
+| Mass deletions | Deleting a whole folder, or everything in a project, at once. | `borrado-masivo` |
+| Destructive git | git commands that lose work with no way back, like rewriting shared history or discarding all unsaved changes. | `git-destructivo` |
+| Docker data loss | Commands that delete Docker *volumes* (the disks where containers keep their data, like a database). | `docker-datos` |
+| Quality gates | Changing the config of the tools that review code (e.g. the style checker or the test runner), so no one relaxes them without noticing. | `reglas-calidad` |
 
 - **Recommended:** **all checked** (the default).
-- **Key:** `disabled`, with the rules that are **not** checked. If all are checked,
-  `"disabled": []`.
-- The `server` rule isn't asked about here: it depends on question 2.4 and is always active. If
+- **Key:** `desactivadas`, with the rules that are **not** checked. If all are checked,
+  `"desactivadas": []`.
+- The `servidor` rule isn't asked about here: it depends on question 2.4 and is always active. If
   no server is configured, it doesn't affect anything.
 
 **What can't be disabled, and why.** Claude explains it like this, in its own words:
 
 > Three protections are always on and don't appear in the list:
 >
-> - **Claude Code's own configuration** (`self-protection`): stops Claude from changing its own
+> - **Claude Code's own configuration** (`autoproteccion`): stops Claude from changing its own
 >   settings or the watchdog's code;
 > - **the protected folders** from the previous question (`protected-path`);
 > - **the unlock mechanism** (`unlock`): Claude can't create the file that frees up a folder —
@@ -238,8 +238,8 @@ people use (e.g. the team's shared server where a web application is deployed).
     2. who it's shared with (e.g. "the systems team").
   - If there's more than one server, both questions repeat for each.
 - **Recommended:** "No," unless there is one.
-- **Key:** `servers`, a list with one entry per server:
-  `{"hosts": ["<name>", "<IP>"], "shared_with": "<with whom>"}`. If none, `[]`.
+- **Key:** `servidores`, a list with one entry per server:
+  `{"hosts": ["<name>", "<IP>"], "compartido_con": "<with whom>"}`. If none, `[]`.
 - **What it's for:**
   - guardian allows only *looking* on the server (checking status, reading logs) and blocks any
     change;
@@ -255,14 +255,14 @@ A **multiple-choice** question.
 
 | Option | What it shows | Sections (for the profile) |
 |---|---|---|
-| Where you left off | The date of that project's last session and its "next step." | `session` |
-| Pending and overdue | That project's tasks, any past their date, and a flag if other folders have pending tasks. | `tasks`, `other` |
+| Where you left off | The date of that project's last session and its "next step." | `sesion` |
+| Pending and overdue | That project's tasks, any past their date, and a flag if other folders have pending tasks. | `tareas`, `otras` |
 | git status | One line with the branch and whether there are unsaved git changes. | `git` |
-| All-projects overview | If Claude opens at the root folder: one row per project with its last session and tasks. | `overview` |
+| All-projects overview | If Claude opens at the root folder: one row per project with its last session and tasks. | `panorama` |
 
 - **Recommended:** **all checked**.
-- **Key:** `startup_sections`, the list of checked sections, in this order:
-  `["session", "tasks", "git", "other", "overview"]`.
+- **Key:** `secciones_arranque`, the list of checked sections, in this order:
+  `["sesion", "tareas", "git", "otras", "panorama"]`.
 
 ### 3.2 Do you want a summary at the end of the day?
 
@@ -270,13 +270,13 @@ When you say "done for today" (or "wrapping up," "that's it for today," "end of 
 
 | Option | What happens | Profile value |
 |---|---|---|
-| Automatic | Claude writes the summary without asking, shows it to you, and proposes pending items as tasks. | `"automatic"` |
-| Ask first | Claude asks whether you want it, before writing. | `"ask"` |
+| Automatic | Claude writes the summary without asking, shows it to you, and proposes pending items as tasks. | `"automatico"` |
+| Ask first | Claude asks whether you want it, before writing. | `"preguntando"` |
 | No | It's only written on request. | `"no"` |
 
 - **Recommended:** automatic. The summary is what lets the next day's startup tell you where you
   left off.
-- **Key:** `journal_closing`.
+- **Key:** `journal_cierre`.
 
 ### 3.3 Where is the journal kept?
 
@@ -286,7 +286,7 @@ When you say "done for today" (or "wrapping up," "that's it for today," "end of 
 | In one central folder | All together in a folder you choose, with one subfolder per project. Claude then asks which folder. | that folder's absolute path, with `/` |
 
 - **Recommended:** in each project.
-- **Key:** `central_journal`.
+- **Key:** `journal_central`.
 
 ### 3.4 Which folders in your root are projects?
 
@@ -302,7 +302,7 @@ the `[general]` label.
 
 - **Options:** "Yes, that's right (recommended)" · "I want to change some."
 - **Recommended:** the detected ones.
-- **Key:** `excluded`. Folders that are **not** projects are added by name to the base list
+- **Key:** `excluidos`. Folders that are **not** projects are added by name to the base list
   `["OBSOLETE", "tmp", "docs"]`, so they don't show up in the overview. Folders that *are*
   projects aren't stored: they're detected fresh every time Claude Code opens.
 
@@ -310,18 +310,18 @@ the `[general]` label.
 
 | Option | What happens | Profile value |
 |---|---|---|
-| In phases, with subagents and reviews | Claude splits the work into phases, hands each one to a *subagent* (another Claude instance working separately, like an assistant given one specific job) and reviews each phase before continuing. | `"subagents"` |
-| Step by step, asking | Claude does one step, shows it to you, and asks before the next. | `"step_by_step"` |
+| In phases, with subagents and reviews | Claude splits the work into phases, hands each one to a *subagent* (another Claude instance working separately, like an assistant given one specific job) and reviews each phase before continuing. | `"subagentes"` |
+| Step by step, asking | Claude does one step, shows it to you, and asks before the next. | `"paso_a_paso"` |
 
 - **Recommended:** phases with subagents if the level is "medium" or "high"; step by step if
   "low" (so you can see and understand every step).
-- **Key:** `execution`.
+- **Key:** `ejecucion`.
 
 ---
 
 ## Block 4. Environment (Claude detects this; it only asks what it can't figure out)
 
-Claude runs `install.py detect` and reports the result in two or three sentences. It only asks if
+Claude runs `instalar.py detectar` and reports the result in two or three sentences. It only asks if
 something's missing.
 
 ### 4.1 OS, Python, git, and Docker
@@ -331,7 +331,7 @@ something's missing.
   - the *Python launcher*: the name used to start Python on your machine (`python3`, `python`,
     or `py`), version 3.10 or later;
   - whether git and Docker are present.
-- **Keys:** `system` and `python`.
+- **Keys:** `sistema` and `python`.
 - **If there's no Python 3.10 or later:** Claude stops and explains how to install it; the
   install can't continue without it.
 - **If git or Docker is missing:** it just warns; the pipeline installs anyway (git will be
@@ -347,7 +347,7 @@ something's missing.
     `<!-- pipeline:end -->` markers; whatever was already there stays untouched;
   - if a guardian or continuity config already exists, it's kept by default. Claude will see this
     while preparing the install (the installer says "kept") and will then ask whether to keep it
-    or replace it with the one from your answers (the `--reconfigure` option; guardian's mode,
+    or replace it with the one from your answers (the `--reconfigurar` option; guardian's mode,
     trial or active, is preserved either way);
   - if guardian **was already installed**, the installer writes nothing until you first manually
     create the unlock file in `~/.claude/` (valid for 2 hours). It's the watchdog protecting
@@ -382,57 +382,57 @@ shown again.
 
 ## Mapping table: question → profile key
 
-Format `pipeline_profile.json`, version 1. **Every** key is listed.
+Format `perfil_pipeline.json`, version 1. **Every** key is listed.
 
 | Key | Comes from | Values |
 |---|---|---|
-| `format` | Fixed | `1` |
-| `short_name` | **Automatic:** your home folder's name (the last segment of `~`), lowercased. Only identifies the profile. | e.g. `"jane"` |
-| `focus` | Question 1.1 | `"ml"`, `"platforms"`, or `"both"` |
-| `level` | Question 1.2 | `"low"`, `"medium"`, or `"high"` |
-| `language` | Question 1.3 | e.g. `"spanish"` |
-| `system` | **Automatic:** `install.py detect` (question 4.1) | `"windows"` or `"linux"` |
-| `python` | **Automatic:** `install.py detect` (question 4.1). The launcher hooks are run with. | `"python"`, `"python3"`, or `"py"` |
-| `home` | **Automatic:** the `home` key from `install.py detect` (your home folder, full path, written with `/`) | e.g. `"C:/Users/jane"` or `"/home/jane"` |
-| `roots` | Question 2.1 | list of absolute paths with `/` |
-| `protected_paths` | Question 2.2 (plus external repos) | list of absolute paths with `/` |
-| `protected_segments` | Question 2.2 | e.g. `["data/raw"]` |
-| `disabled` | Question 2.3 (the unchecked ones) | subset of `mass-deletion`, `destructive-git`, `docker-data`, `quality-gates`, `server`; nothing else |
-| `servers` | Question 2.4 | list of `{"hosts": [...], "shared_with": "..."}`, or `[]` |
-| `startup_sections` | Question 3.1 | subset of `["session", "tasks", "git", "other", "overview"]` |
-| `journal_closing` | Question 3.2 | `"automatic"`, `"ask"`, or `"no"` |
-| `central_journal` | Question 3.3 | `""` (per project) or an absolute path with `/` |
-| `read_only` | Question 2.2 (the external repos) | list of absolute paths with `/`, or `[]` |
-| `excluded` | **Automatic, with confirmation** (question 3.4): the base list `["OBSOLETE", "tmp", "docs"]` plus the names of root folders that aren't projects | list of folder names |
-| `execution` | Question 3.5 | `"subagents"` or `"step_by_step"` |
-| `guardian_initial_mode` | **Fixed:** guardian always starts in trial mode (reinstalling or reconfiguring keeps whatever mode it already has) | `"trial"` |
-| `install_date` | **Automatic:** today's date, as `YYYY-MM-DD`. The guardian-review task is set for 7 days later. | e.g. `"2026-10-06"` |
+| `formato` | Fixed | `1` |
+| `nombre_corto` | **Automatic:** your home folder's name (the last segment of `~`), lowercased. Only identifies the profile. | e.g. `"jane"` |
+| `enfoque` | Question 1.1 | `"ml"`, `"plataformas"`, or `"ambos"` |
+| `nivel` | Question 1.2 | `"poca"`, `"media"`, or `"mucha"` |
+| `idioma` | Question 1.3 | e.g. `"spanish"` |
+| `sistema` | **Automatic:** `instalar.py detectar` (question 4.1) | `"windows"` or `"linux"` |
+| `python` | **Automatic:** `instalar.py detectar` (question 4.1). The launcher hooks are run with. | `"python"`, `"python3"`, or `"py"` |
+| `home` | **Automatic:** the `home` key from `instalar.py detectar` (your home folder, full path, written with `/`) | e.g. `"C:/Users/jane"` or `"/home/jane"` |
+| `raices` | Question 2.1 | list of absolute paths with `/` |
+| `rutas_protegidas` | Question 2.2 (plus external repos) | list of absolute paths with `/` |
+| `segmentos_protegidos` | Question 2.2 | e.g. `["data/raw"]` |
+| `desactivadas` | Question 2.3 (the unchecked ones) | subset of `borrado-masivo`, `git-destructivo`, `docker-datos`, `reglas-calidad`, `servidor`; nothing else |
+| `servidores` | Question 2.4 | list of `{"hosts": [...], "compartido_con": "..."}`, or `[]` |
+| `secciones_arranque` | Question 3.1 | subset of `["sesion", "tareas", "git", "otras", "panorama"]` |
+| `journal_cierre` | Question 3.2 | `"automatico"`, `"preguntando"`, or `"no"` |
+| `journal_central` | Question 3.3 | `""` (per project) or an absolute path with `/` |
+| `solo_lectura` | Question 2.2 (the external repos) | list of absolute paths with `/`, or `[]` |
+| `excluidos` | **Automatic, with confirmation** (question 3.4): the base list `["OBSOLETE", "tmp", "docs"]` plus the names of root folders that aren't projects | list of folder names |
+| `ejecucion` | Question 3.5 | `"subagentes"` or `"paso_a_paso"` |
+| `modo_inicial_guardian` | **Fixed:** guardian always starts in trial mode (reinstalling or reconfiguring keeps whatever mode it already has) | `"prueba"` |
+| `fecha_instalacion` | **Automatic:** today's date, as `YYYY-MM-DD`. The guardian-review task is set for 7 days later. | e.g. `"2026-10-06"` |
 
 Full example (an ML person, on Windows, no server):
 
 ```json
 {
-  "format": 1,
-  "short_name": "jane",
-  "focus": "ml",
-  "level": "low",
-  "language": "spanish",
-  "system": "windows",
+  "formato": 1,
+  "nombre_corto": "jane",
+  "enfoque": "ml",
+  "nivel": "poca",
+  "idioma": "spanish",
+  "sistema": "windows",
   "python": "python",
   "home": "C:/Users/jane",
-  "roots": ["C:/Users/jane/projects"],
-  "protected_paths": ["C:/Users/jane/projects/OBSOLETE"],
-  "protected_segments": ["data/raw"],
-  "disabled": [],
-  "servers": [],
-  "startup_sections": ["session", "tasks", "git", "other", "overview"],
-  "journal_closing": "automatic",
-  "central_journal": "",
-  "read_only": [],
-  "excluded": ["OBSOLETE", "tmp", "docs"],
-  "execution": "step_by_step",
-  "guardian_initial_mode": "trial",
-  "install_date": "2026-10-06"
+  "raices": ["C:/Users/jane/projects"],
+  "rutas_protegidas": ["C:/Users/jane/projects/OBSOLETE"],
+  "segmentos_protegidos": ["data/raw"],
+  "desactivadas": [],
+  "servidores": [],
+  "secciones_arranque": ["sesion", "tareas", "git", "otras", "panorama"],
+  "journal_cierre": "automatico",
+  "journal_central": "",
+  "solo_lectura": [],
+  "excluidos": ["OBSOLETE", "tmp", "docs"],
+  "ejecucion": "paso_a_paso",
+  "modo_inicial_guardian": "prueba",
+  "fecha_instalacion": "2026-10-06"
 }
 ```
 
@@ -440,8 +440,8 @@ File rules:
 
 - Saved as UTF-8.
 - All paths are absolute and use `/`, Windows included.
-- If `disabled` contains anything other than the five disable-able rules (e.g.
-  `self-protection`), the installer rejects it.
+- If `desactivadas` contains anything other than the five disable-able rules (e.g.
+  `autoproteccion`), the installer rejects it.
 
 ---
 
@@ -449,20 +449,20 @@ File rules:
 
 To change something (e.g. adding a protected folder or a server), type the same install sentence
 again: `Read <PATH>/general-pipeline/INSTALL_PROMPT.md and follow it`. Claude sees that
-`~/.claude/pipeline_profile.json` already exists and then:
+`~/.claude/perfil_pipeline.json` already exists and then:
 
 1. Reads the profile and shows a plain-language summary of the current answers.
 2. Asks **what you want to change**: a whole block, individual questions, or nothing (just update
    the pieces to the guide's latest version).
 3. Asks only those questions, with the current answer shown as the option marked "(current)."
-4. Copies the profile to a temp folder, changes those keys, and sets `install_date` to today. The
+4. Copies the profile to a temp folder, changes those keys, and sets `fecha_instalacion` to today. The
    automatic keys are re-detected (in case you switched machines or Python versions).
 5. Shows the summary with changes marked, and asks for approval, as the first time.
-6. Installs. Uses `--reconfigure` **only if an answer from blocks 2 or 3 changed**: those answers
+6. Installs. Uses `--reconfigurar` **only if an answer from blocks 2 or 3 changed**: those answers
    live in guardian's and continuity's configuration, which is otherwise kept as-is.
    - If only block-1 answers changed, or you just want to update the pieces, it's not needed:
      the `CLAUDE.md` block is always regenerated.
-   - `--reconfigure` keeps whatever guardian mode you have (if you already switched it to active,
+   - `--reconfigurar` keeps whatever guardian mode you have (if you already switched it to active,
      it stays active) and, in that case, doesn't re-add the review task.
 7. Since guardian is already installed, the installer writes nothing (it exits with code 4)
    until you manually create the unlock file in `~/.claude/`. Claude asks for this and, once you

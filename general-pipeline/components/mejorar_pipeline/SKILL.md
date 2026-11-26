@@ -61,7 +61,7 @@ horas.
 ## Paso 5. Reinstalar y verificar
 
 Cuando el plan quede aplicado:
-1. Vuelve a ejecutar la instalación (`herramientas/instalar.py` de la guía, con el perfil actualizado;
+1. Vuelve a ejecutar la instalación (`tools/instalar.py` de la guía, con el perfil actualizado;
    si sale con 4, la persona crea a mano el desbloqueo). Ojo: solo copia las piezas que ya conoce;
    una pieza nueva de verdad hay que copiarla a su sitio en `~/.claude` (si va en `hooks/` o toca
    `settings.json`, con desbloqueo).

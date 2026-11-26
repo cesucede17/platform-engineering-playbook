@@ -47,7 +47,7 @@ aparecen en el JSON, el comportamiento es exactamente el de hoy:
 
 ## Instalación y actualización
 
-Estas piezas las instaló la guía `guia_general`. Para actualizarlas o reconfigurarlas, vuelve a
-seguir el `PROMPT_INSTALAR.md` de esa guía (o ejecuta `instalar.py instalar --reconfigurar` desde
-su carpeta `herramientas/`); antes, crea tú a mano el fichero de desbloqueo en `~/.claude/`. Para
+Estas piezas las instaló la guía `general-pipeline`. Para actualizarlas o reconfigurarlas, vuelve a
+seguir el `INSTALL_PROMPT.md` de esa guía (o ejecuta `instalar.py instalar --reconfigurar` desde
+su carpeta `tools/`); antes, crea tú a mano el fichero de desbloqueo en `~/.claude/`. Para
 cambiar solo la configuración, edita a mano `continuidad.json` o repite la entrevista de la guía.

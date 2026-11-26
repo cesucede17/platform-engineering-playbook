@@ -11,7 +11,7 @@ This folder is **self-contained**: share it as-is, and it only needs the compani
 
 This guide requires the **personal pipeline** ([`general-pipeline/`](general-pipeline/README.md))
 to be installed once per person (the guardian watchdog, the startup summary, the journal and
-tasks). The prompt checks this by reading `~/.claude/pipeline_profile.json`; if it's missing, it
+tasks). The prompt checks this by reading `~/.claude/perfil_pipeline.json`; if it's missing, it
 stops and tells you how to install it. That profile also provides your experience level (how much
 Claude explains), your language, and any shared servers you declared.
 
@@ -41,7 +41,7 @@ Every generated project's `CLAUDE.md` carries these rules:
 | 0. Profile and environment | Checks the personal pipeline is installed and what tools you have | Profile read + tool → version table |
 | 1. Context brief | Explains briefly what will be created and why | You say "let's start" |
 | 2. Interview | Stack, modules, authentication, deployment, shared server, and requirements | You approve the summary |
-| 3. Skills | `kit.py` selects, installs, and verifies the skills | `kit.py check` passes + skills loaded in session |
+| 3. Skills | `kit.py` selects, installs, and verifies the skills | `kit.py comprobar` passes + skills loaded in session |
 | 4. Design | `brainstorming` on the adapted guide structure | You approve the spec |
 | 5. Structure | Plan + skeleton with TDD, CI, pre-commit, `task skills` | — |
 | 6. Verification | End-to-end pipelines, locally (see phase 6 of the prompt) | Output of every command |
@@ -74,7 +74,7 @@ with their original license and attribution — not authored by me.
 | `front` | Has a web UI |
 | `react` | The UI uses React |
 | `api` | Exposes an HTTP API |
-| `db` | Relational database with migrations |
+| `bd` | Relational database with migrations |
 | `llm` | Uses LLMs (Claude's API or others), RAG, or prompts |
 | `airflow` | Orchestration with Airflow |
 | `big_data` | Large datasets (> 50 GB), Spark |
@@ -88,11 +88,11 @@ with their original license and attribution — not authored by me.
 
 - **One source of truth:** `SKILLS_CATALOG.json` states which skill, agent, or command is used,
   which plugin it comes from, in which phase, and for which requirements. No one picks skills by hand.
-- **Reproducible selection:** `kit.py select` generates `.claude/settings.json` (version-controlled,
+- **Reproducible selection:** `kit.py seleccionar` generates `.claude/settings.json` (version-controlled,
   so cloning the repo gives everyone the same plugins) and `.claude/pipeline-skills.json` (the
   project's manifest).
-- **Project-scoped install:** `kit.py install` registers marketplaces and installs with `--scope project`.
-- **Real verification:** `kit.py check` confirms via `claude plugin list` that every plugin is
+- **Project-scoped install:** `kit.py instalar` registers marketplaces and installs with `--scope project`.
+- **Real verification:** `kit.py comprobar` confirms via `claude plugin list` that every plugin is
   installed for that folder in the right state, that every skill/agent/command exists inside its
   plugin, that local skills carry a license and provenance, and that the skills table in
   `CLAUDE.md` matches the manifest.
@@ -101,10 +101,10 @@ with their original license and attribution — not authored by me.
 ### Adding requirements later
 
 ```bash
-python <PATH>/platform-engineering-playbook/tools/kit.py select --type platform --options <all, old and new>
-python <PATH>/platform-engineering-playbook/tools/kit.py install
-python <PATH>/platform-engineering-playbook/tools/kit.py table --write CLAUDE.md
-python <PATH>/platform-engineering-playbook/tools/kit.py check
+python <PATH>/platform-engineering-playbook/tools/kit.py seleccionar --tipo plataforma --opciones <all, old and new>
+python <PATH>/platform-engineering-playbook/tools/kit.py instalar
+python <PATH>/platform-engineering-playbook/tools/kit.py tabla --escribir CLAUDE.md
+python <PATH>/platform-engineering-playbook/tools/kit.py comprobar
 ```
 
 and `/reload-plugins` in Claude Code.

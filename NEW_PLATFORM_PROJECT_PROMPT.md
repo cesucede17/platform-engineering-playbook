@@ -27,12 +27,12 @@ you've shown the evidence (command output) to the human.
 
 ### Rules for the whole process
 
-- **Language and tone.** Reply in the profile's `language` (phase 0); so should the project's
+- **Language and tone.** Reply in the profile's `idioma` (phase 0); so should the project's
   documentation and comments. Speak plainly and explain each technical term the first time it
-  comes up, at the profile's `level`:
-  - **low:** an everyday analogy and an example; short sentences; one step at a time;
-  - **medium:** 1-2 sentences with an example;
-  - **high:** only the unusual bits, in one sentence.
+  comes up, at the profile's `nivel`:
+  - **poca** (low): an everyday analogy and an example; short sentences; one step at a time;
+  - **media** (medium): 1-2 sentences with an example;
+  - **mucha** (high): only the unusual bits, in one sentence.
   Use generic examples ("an internal web app", "the team's shared server") unless the human
   gives you their own.
 - **One question at a time.** If you have the `AskUserQuestion` tool, use it (at most 4 options,
@@ -52,9 +52,9 @@ you've shown the evidence (command output) to the human.
 - **`.env` is never read or printed**, nor any other secrets file — not with the file-reading
   tool, not with `cat`, not with `grep`, not any other way. To see which variables exist, use
   `.env.example`.
-- **Shared servers** (the ones in the profile's `servers`): read-only, without coordination. No
+- **Shared servers** (the ones in the profile's `servidores`): read-only, without coordination. No
   deploying, restarting, stopping, or changing anything on them unless the human has already
-  notified whoever shares it (`shared_with`) and confirms it to you.
+  notified whoever shares it (`compartido_con`) and confirms it to you.
 - **guardian is never bypassed.** The personal pipeline installed a watchdog (guardian) that can
   block one of your actions. If it does:
   1. stop and show the message;
@@ -83,16 +83,16 @@ you've shown the evidence (command output) to the human.
 
 ### Phase 0 — Check the personal pipeline and the environment
 
-1. **Profile.** Read `~/.claude/pipeline_profile.json` with the file-reading tool (not a shell
+1. **Profile.** Read `~/.claude/perfil_pipeline.json` with the file-reading tool (not a shell
    command).
-   - **If it doesn't exist, stop here.** Explain, at the "low" level, that the personal pipeline
+   - **If it doesn't exist, stop here.** Explain, at the "poca" (low) level, that the personal pipeline
      comes first: it's installed once and sets up the watchdog, the startup summary, the journal,
      and tasks. Tell them the sentence: `Read <PATH>/general-pipeline/INSTALL_PROMPT.md and follow
      it`, and to retype this guide's sentence once done. Create nothing.
-   - If it exists, keep `level`, `language`, `python` (this is `PY`), `roots`, and `servers`. If
-     `format` is greater than 1, warn that the personal pipeline is newer than this guide, and
+   - If it exists, keep `nivel`, `idioma`, `python` (this is `PY`), `raices`, and `servidores`. If
+     `formato` is greater than 1, warn that the personal pipeline is newer than this guide, and
      continue.
-   - If the current folder isn't inside any of the `roots`, flag it: the startup summary won't
+   - If the current folder isn't inside any of the `raices`, flag it: the startup summary won't
      recognize it as a project. Let the human decide whether to continue here or move it.
 2. **Environment.** Check (without installing anything) that these exist: `git`, `PY` (≥ 3.10),
    `uv`, `claude`, `docker`, `task` (go-task), `pre-commit`, and `gitleaks`, plus `node`/`npm` if
@@ -106,7 +106,7 @@ later steps gets noted and you move on.
 
 ### Phase 1 — Context brief: what's being created and why (short)
 
-Explain it in your own words, at the human's `level`, in a few lines:
+Explain it in your own words, at the human's `nivel`, in a few lines:
 
 1. **What you're going to do:** some questions about the platform, installing and verifying the
    project's skills, designing the structure together, and checking that the container, tests,
@@ -136,8 +136,8 @@ everything gets written into ADR 0001 and can be changed.
    worker, or several tools). If they choose several, ask why: it goes into the ADR.
 4. **Authentication:** OIDC with a provider (which one) · none (internal use, no sensitive data).
 5. **Where it deploys:** Docker Compose on its own server (recommended) · Kubernetes · cloud.
-6. **Shared server**, linked to the profile's `servers`:
-   - If the profile has servers, show them (`hosts` and `shared_with`) and ask whether this
+6. **Shared server**, linked to the profile's `servidores`:
+   - If the profile has servers, show them (`hosts` and `compartido_con`) and ask whether this
      platform will deploy or run on one of them: one of them · none · a different one.
    - If the profile has none, ask whether it will deploy on a server shared with other people:
      no (recommended if unsure) · yes.
@@ -152,7 +152,7 @@ everything gets written into ADR 0001 and can be changed.
 |---|---|
 | Python back-end? TypeScript / Node back-end? | `python`, `typescript` |
 | Has a web UI? With React? | `front`, `react` |
-| Relational database? | `db` |
+| Relational database? | `bd` |
 | Uses LLMs (Claude's API or others), RAG, or prompts? | `llm` |
 | Scheduled jobs with Airflow? Data > 50 GB? | `airflow`, `big_data` |
 | Kubernetes? Terraform? | `k8s`, `iac` |
@@ -160,7 +160,7 @@ everything gets written into ADR 0001 and can be changed.
 | Excel, Word, PowerPoint, or PDF as input or output? | `office` |
 
 **Gate 2:** summary (name, stack, modules, one or several applications, authentication,
-deployment, shared server, and options) and the exact `kit.py select` command you're about to
+deployment, shared server, and options) and the exact `kit.py seleccionar` command you're about to
 run. Wait for the human's "yes."
 
 ---
@@ -170,22 +170,22 @@ run. Wait for the human's "yes."
 From the project folder:
 
 ```bash
-PY "GUIDE/tools/kit.py" select --type platform --options <opt1,opt2,...>
-PY "GUIDE/tools/kit.py" install
+PY "GUIDE/tools/kit.py" seleccionar --tipo plataforma --opciones <opt1,opt2,...>
+PY "GUIDE/tools/kit.py" instalar
 ```
 
-`select` writes `.claude/pipeline-skills.json` (manifest: which skills this project uses and in
+`seleccionar` writes `.claude/pipeline-skills.json` (manifest: which skills this project uses and in
 which phase), `.claude/settings.json` (the project's marketplaces and plugins; version-controlled
-for the team), and copies local skills into `.claude/skills/`. `install` registers any missing
+for the team), and copies local skills into `.claude/skills/`. `instalar` registers any missing
 marketplaces and installs the plugins with `--scope project` (`security-guidance` stays
 disabled).
 
 Then:
 
 1. Create a provisional `CLAUDE.md` with the project title and run
-   `PY "GUIDE/tools/kit.py" table --write CLAUDE.md`.
-2. Run `PY "GUIDE/tools/kit.py" check`. It must end in `OK` with exit code 0. If there are
-   failures, run `install` again and diagnose what remains.
+   `PY "GUIDE/tools/kit.py" tabla --escribir CLAUDE.md`.
+2. Run `PY "GUIDE/tools/kit.py" comprobar`. It must end in `OK` with exit code 0. If there are
+   failures, run `instalar` again and diagnose what remains.
 3. Ask the human to type **`/reload-plugins`** and wait for confirmation.
 4. Verify **inside the session** that your available-skills list includes at least:
    `architecture-patterns`, `api-design-principles`, `brainstorming`, `writing-plans`,
@@ -193,7 +193,7 @@ Then:
    `frontend-design` if there's a `front`. If any is missing, stop and diagnose: don't continue
    without them.
 
-**Gate 3:** `check` output is `OK` + confirmation that the skills are loaded in the session.
+**Gate 3:** `comprobar` output is `OK` + confirmation that the skills are loaded in the session.
 
 ---
 
@@ -227,7 +227,7 @@ diagram in `docs/architecture/`.
    - The approved structure, with `.gitkeep` in empty folders.
    - Root files per guide §3.1: `README.md`, `CLAUDE.md` (guide §7 template, **with the
      "Server and security" section filled in** from question 6; the skills section **is not
-     hand-written**: it's regenerated with `kit.py table --write CLAUDE.md`), `CONTRIBUTING.md`,
+     hand-written**: it's regenerated with `kit.py tabla --escribir CLAUDE.md`), `CONTRIBUTING.md`,
      `CHANGELOG.md`, `SECURITY.md`, `.editorconfig`, `.gitignore`, `.gitattributes`,
      `.env.example`, `.pre-commit-config.yaml` with the guide's two levels (§11) (level 1 on every
      commit; the message check, requiring that a `fix(<module>)` include the matching changelog
@@ -243,12 +243,12 @@ diagram in `docs/architecture/`.
      manifest.
    - `Taskfile.yml` with the guide §3.3 commands (`setup`, `dev`, `test`, `lint`, `typecheck`,
      `build`, `migrate`, `ci`) plus **`skills`** (`PY scripts/verify_skills.py check`).
-   - Copy `GUIDE/tools/kit.py` to `scripts/verify_skills.py` (its `check` and `table` subcommands
+   - Copy `GUIDE/tools/kit.py` to `scripts/verify_skills.py` (its `comprobar` and `tabla` subcommands
      work without the guide folder).
    - The CI file (`.gitlab-ci.yml` or `.github/workflows/ci.yml`) with the guide §4.6 stages.
    - Layered code with: config validated at startup, structured (JSON) logs, `/health` and
      `/ready`, an initial `docs/api/openapi.yaml`, and a contract test against it.
-   - With `db`: an initial empty migration and `task migrate` working against the `compose.yml`
+   - With `bd`: an initial empty migration and `task migrate` working against the `compose.yml`
      database.
    - With `front`: a minimal landing page with its test and a basic accessibility check.
    - `infra/`: a multi-stage Dockerfile without a root user, and a `compose.yml` for the full
@@ -284,7 +284,7 @@ Run each check and show its output. **All** that apply must pass:
 | The app doesn't start if a required environment variable is missing (automated test) | always |
 | The image doesn't run as root (`docker run … id -u` ≠ 0) | always |
 | `CLAUDE.md` has the "Server and security" section filled in | always |
-| `task migrate` applies and reverts the initial migration | with `db` |
+| `task migrate` applies and reverts the initial migration | with `bd` |
 | Minimal browser e2e test (`webapp-testing`) | with `front` |
 | `kubectl apply --dry-run=client` / `terraform validate` | with `k8s` / `iac` |
 
@@ -316,12 +316,12 @@ pending — don't mark it as passed.
 ### Changing requirements later
 
 ```bash
-PY "GUIDE/tools/kit.py" select --type platform --options <all options, old and new>
-PY "GUIDE/tools/kit.py" install
-PY "GUIDE/tools/kit.py" table --write CLAUDE.md
-PY "GUIDE/tools/kit.py" check
+PY "GUIDE/tools/kit.py" seleccionar --tipo plataforma --opciones <all options, old and new>
+PY "GUIDE/tools/kit.py" instalar
+PY "GUIDE/tools/kit.py" tabla --escribir CLAUDE.md
+PY "GUIDE/tools/kit.py" comprobar
 ```
 
-then `/reload-plugins`. `select` doesn't disable plugins that were already enabled: if an option
+then `/reload-plugins`. `seleccionar` doesn't disable plugins that were already enabled: if an option
 is removed, the human reviews `.claude/settings.json` by hand (guardian doesn't let Claude edit
 it).

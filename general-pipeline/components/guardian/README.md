@@ -85,8 +85,8 @@ concatenando dos trozos en un script): solo lo detecta escrito tal cual.
 
 ## Instalación y actualización
 
-Estas piezas las instaló la guía `guia_general`. Para actualizarlas o reconfigurarlas, vuelve a
-seguir el `PROMPT_INSTALAR.md` de esa guía (o ejecuta `instalar.py instalar --reconfigurar` desde
-su carpeta `herramientas/`). Antes, crea tú a mano el fichero de desbloqueo en `~/.claude/`
+Estas piezas las instaló la guía `general-pipeline`. Para actualizarlas o reconfigurarlas, vuelve a
+seguir el `INSTALL_PROMPT.md` de esa guía (o ejecuta `instalar.py instalar --reconfigurar` desde
+su carpeta `tools/`). Antes, crea tú a mano el fichero de desbloqueo en `~/.claude/`
 (Claude no puede crearlo). Para cambiar solo las reglas, edita a mano
 `~/.claude/hooks/guardian_reglas.json` o repite la entrevista de la guía.

@@ -8,8 +8,8 @@ way across all your projects:
 | **guardian** | A watchdog that reviews every action Claude takes before it happens and blocks the dangerous ones. | If Claude tries to wipe a project folder outright, or touch the original data in `data/raw`, it gets blocked. |
 | **continuity** | When you open Claude Code, it tells you where you left off. | "Last session: yesterday; next step: review the data cleaning." |
 | **journal & tasks** | A summary of each day's work and your dated to-do list. | You say "done for today" and a summary is saved; you say "remind me to review the report on Friday" and the task is logged. |
-| **`/explain`** | Explains any technical term with an example. | `/explain overfitting` |
-| **`/improve-pipeline`** | Extends all of this later on, with review and without breaking anything. | Adding a new tool you saw in another repository. |
+| **`/explica`** | Explains any technical term with an example. | `/explica overfitting` |
+| **`/mejorar-pipeline`** | Extends all of this later on, with review and without breaking anything. | Adding a new tool you saw in another repository. |
 | **superpowers** | A required plugin (a skill package) that the improvement process depends on. | — |
 
 Everything adapts to you through a short interview: what you do, how much experience you have
@@ -30,7 +30,7 @@ see when you open Claude...
 2. Type this (replace `<PATH>` with the folder where the guides live):
 
    ```text
-   Read <PATH>/general_guide/INSTALL_PROMPT.md and follow it
+   Read <PATH>/general-pipeline/INSTALL_PROMPT.md and follow it
    ```
 
 3. Claude explains how everything is organized and asks about 15 questions, one at a time,
@@ -49,7 +49,7 @@ get a dated task to review that log with Claude and switch it to active mode.
 ## How to change or update it
 
 Type the same sentence again. Claude sees the pipeline is already installed
-(`~/.claude/pipeline_profile.json`), shows your current answers, and asks what you want to
+(`~/.claude/perfil_pipeline.json`), shows your current answers, and asks what you want to
 change: just update the pieces to the guide's version, change a few answers, or redo the whole
 interview. Your guardian mode (trial or active) is kept.
 
@@ -62,13 +62,13 @@ hours). That's the watchdog protecting its own configuration: Claude can never c
 Ask Claude to undo the installation, or run this yourself in a terminal (from this folder):
 
 ```text
-python tools/install.py undo         (shows what would happen; changes nothing)
-python tools/install.py undo --yes   (does it)
+python tools/instalar.py deshacer         (shows what would happen; changes nothing)
+python tools/instalar.py deshacer --si   (does it)
 ```
 
 - Restores `~/.claude` to how it was before the last install. If you've changed any installed
   file since then, you'll be warned, and a backup of the current state is taken before undoing.
-- Since guardian is installed, `undo --yes` also requires that you've manually created the
+- Since guardian is installed, `deshacer --si` also requires that you've manually created the
   unlock file in `~/.claude/` (otherwise it exits without touching anything and tells you so).
 - **It does not uninstall the superpowers plugin** (only disables it). To remove it entirely:
   `claude plugin uninstall superpowers@superpowers-marketplace --scope user`.
@@ -86,12 +86,12 @@ Works on both (macOS untested).
 ## Contents
 
 ```
-general_guide/
+general-pipeline/
 ├── README.md             this file
 ├── INSTALL_PROMPT.md      the prompt Claude follows (the only thing you need to reference)
-├── INTERVIEW.md           the interview script and the pipeline_profile.json format
-├── tools/                 install.py and its modules (GENERATED, do not hand-edit)
-├── components/            guardian, continuity, journal, tasks, /explain, /improve-pipeline (GENERATED)
+├── INTERVIEW.md           the interview script and the perfil_pipeline.json format
+├── tools/                 instalar.py and its modules (GENERATED, do not hand-edit)
+├── components/            guardian, continuity, journal, tasks, /explica, /mejorar-pipeline (GENERATED)
 ├── templates/             configs with {{…}} placeholders filled from your profile (GENERATED)
 └── VERSION                date and version of the sources it was generated from
 ```
