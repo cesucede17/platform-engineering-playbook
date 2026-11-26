@@ -242,7 +242,7 @@ diagram in `docs/architecture/`.
      cross-module boundary check at level 1; and a test that flags module folders with no
      manifest.
    - `Taskfile.yml` with the guide §3.3 commands (`setup`, `dev`, `test`, `lint`, `typecheck`,
-     `build`, `migrate`, `ci`) plus **`skills`** (`PY scripts/verify_skills.py check`).
+     `build`, `migrate`, `ci`) plus **`skills`** (`PY scripts/verify_skills.py comprobar`).
    - Copy `GUIDE/tools/kit.py` to `scripts/verify_skills.py` (its `comprobar` and `tabla` subcommands
      work without the guide folder).
    - The CI file (`.gitlab-ci.yml` or `.github/workflows/ci.yml`) with the guide §4.6 stages.
